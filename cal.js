@@ -12,11 +12,11 @@ button.forEach(function(button){
     button.addEventListener('click', ()=>{
         if(operators===' '){
             firstnum+= button.innerHTML;
-            display.innerHTML+=firstnum;
+            display.innerHTML+=button.innerHTML;
         }
         else{
             secondnum+=button.innerHTML;
-            display.innerHTML+=secondnum;
+            display.innerHTML+=button.innerHTML;
         }
     });
 });
@@ -30,19 +30,30 @@ operator.forEach(function(operator){
 
 equals.addEventListener('click', ()=>{
     let result;
-    if(operators === '+'){
-        result=Number(firstnum)+Number(secondnum);
-    }
-    else if(operators === '-'){
-        result=Number(firstnum)-Number(secondnum);
-    }
-    else if(operators === '*'){
-        result=Number(firstnum)*Number(secondnum);
-    }
-    else{
-        result=Number(firstnum)/Number(secondnum);
-    }
+        if(operators === '+'){
+            result=Number(firstnum)+Number(secondnum);
+        }
+        else if(operators === '-'){
+            result=Number(firstnum)-Number(secondnum);
+        }
+        else if(operators === '*'){
+            result=Number(firstnum)*Number(secondnum);
+        }
+        else if(operators === '/'){
+            if(secondnum == 0){
+                result='Math Error';
+            }
+            else{
+                result=Number(firstnum)/Number(secondnum);
+            }
+        }
     display.innerHTML=result;
+    setTimeout(()=>{
+        display.innerHTML=' ';
+        firstnum=' ';
+        secondnum=' ';
+        operators=' ';
+    }, 2000);
 });
 
 clear.addEventListener('click', ()=>{
@@ -50,6 +61,18 @@ clear.addEventListener('click', ()=>{
     secondnum=' ';
     operators=' ';
     display.innerHTML=' ';
+});
+
+let deleteBtn = document.querySelector('#delete');
+deleteBtn.addEventListener('click', () => {
+    if (operators === ' ') {
+        firstnum = firstnum.slice(0, -1);
+        display.innerHTML = firstnum;
+    }
+    else {
+        secondnum = secondnum.slice(0, -1);
+        display.innerHTML = firstnum + operators + secondnum;
+    }
 });
 
 
